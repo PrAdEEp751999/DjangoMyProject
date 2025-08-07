@@ -1,0 +1,164 @@
+<style>
+    body {
+        background: linear-gradient(to right, #3f0d69, #0a8bc2);
+    }
+
+    .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+    }
+
+    h2 {
+        color: #f36f21;
+        font-size: 32px;
+        margin-left: 30px;
+    }
+
+    ul {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+        font-weight: 900;
+        font-size: 18px;
+        margin-right: 80px;
+    }
+
+    li {
+        list-style-type: none;
+        margin-left: 100px;
+    }
+
+    a {
+        text-decoration: none;
+        color: white;
+    }
+
+    a:hover {
+        color: #f36f21;
+    }
+
+
+
+
+    table {
+        border-collapse: collapse;
+        width: 80%;
+        background-color: #fff;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        margin-left: 180px;
+        margin-top: 80px;
+
+    }
+
+    thead {
+        background-color:orangered;
+        color: white;
+    }
+
+    th,
+    td {
+        border: 1px solid #ccc;
+        padding: 10px 15px;
+        text-align: center;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    button {
+        padding: 5px 10px;
+        background-color: #28a745;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    td a button {
+        background-color: #007bff;
+    }
+
+    td a:last-child button {
+        background-color: #f36f21;
+    }
+
+    button:hover {
+        opacity: 0.8;
+    }
+
+    form{
+        margin-top: 40px;
+    }
+</style>
+
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div>
+                <h2>Employee Management System</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="/home/">Home</a></li>
+                    <li><a href="/about/">About</a></li>
+                    <li><a href="/contact/">Contact</a></li>
+                    <li><a href="/add/">Add Records</a></li>
+                    <li><a href="/employees/">Show Records</a></li>
+                </ul>
+
+            </nav>
+        </div>
+    </header>
+    <center>
+
+        <form method="get" action="/employees/">
+            <input type="text" name="search" placeholder="Search by name, roll, etc" value="{{ query }}">
+            <button type="submit" style="background-color:green; color:white;">Search</button>
+        </form>
+    </center>
+
+
+
+
+    <table>
+        <thead>
+            <tr>
+                <th>Employee_ID</th>
+                <th>Employee Name</th>
+                <th>Department</th>
+                <th>Employee Salary</th>
+                <th>Email ID</th>
+                <th>Phone Number</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for employee in all_employees %}
+            <tr>
+                <td>{{employee.Employee_id}}</td>
+                <td>{{employee.Employee_Name}}</td>
+                <td>{{employee.Department}}</td>
+                <td>{{employee.Employee_salary}}</td>
+                <td>{{employee.Email_ID}}</td>
+                <td>{{employee.Phone_Number}}</td>
+                <td>
+                    <a href="{% url 'UpdateEmployees' employee.id %}"><button>Update</button></a>
+                </td>
+                <td>
+                    <a href="{% url 'DeleteEmployees' employee.id %}"><button>Delete</button></a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5">No employees found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>

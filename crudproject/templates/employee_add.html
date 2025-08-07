@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Add / Update Employee</title>
+    <style>
+
+    body {
+        background: linear-gradient(to right, #3f0d69, #0a8bc2);
+    }
+
+    .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+    }
+
+    h2 {
+        color: #f36f21;
+        font-size: 32px;
+        margin-left: 30px;
+    }
+
+    ul {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        color: white;
+        font-weight: 900;
+        font-size: 18px;
+        margin-right: 80px;
+    }
+
+    li {
+        list-style-type: none;
+        margin-left: 100px;
+    }
+
+    a {
+        text-decoration: none;
+        color: white;
+    }
+
+    a:hover {
+        color: #f36f21;
+    }
+
+        h2 {
+            text-align: center;
+            color: orangered;
+        }
+
+        form {
+            width: 400px;
+            margin: 0 auto;
+            padding: 25px;
+            background-color: #ffffff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: orangered;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: orangered;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div>
+                <h2>Employee Management System</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="/home/">Home</a></li>
+                    <li><a href="/about/">About</a></li> 
+                    <li><a href="/contact/">Contact</a></li>
+                    <li><a href="/add/">Add Records</a></li>
+                    <li><a href="/employees/">Show Records</a></li>
+                </ul>
+
+            </nav>
+        </div>
+    </header>
+
+
+
+    <h2>Employee Form</h2>
+
+    <form action="" method="POST">
+        {% csrf_token %}
+
+        <label>Employee ID:</label>
+        <input type="text" name="Employee_id" value="{{ employee.Employee_id }}">
+
+        <label>Employee Name:</label>
+        <input type="text" name="Employee_Name" value="{{ employee.Employee_Name }}">
+
+        <label>Department:</label>
+        <input type="text" name="Department" value="{{ employee.Department }}">
+
+        <label>Salary:</label>
+        <input type="text" name="Employee_salary" value="{{ employee.Employee_salary }}"><br><br>
+        
+        <label>Email ID:</label>
+        <input type="email" name="Email_ID" value="{{ employee.Email_ID }}">
+
+        <label>Phone Number:</label>
+        <input type="text" name="Phone_Number" value="{{ employee.Phone_Number }}">
+
+        <button type="submit">Save</button>
+    </form>
+</body>
+
+</html>
